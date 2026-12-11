@@ -23,11 +23,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK 30
-        uses: android-actions/setup-android@v3
-
       - name: Install Android 11 (API 30) platform & build-tools
-        run: sdkmanager "platforms;android-30" "build-tools;30.0.3"
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$(find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f | head -n 1)"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-30" "build-tools;30.0.3"
 
       - name: Set up Gradle 7.6.4
         uses: gradle/actions/setup-gradle@v4
